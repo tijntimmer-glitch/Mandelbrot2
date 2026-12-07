@@ -8,7 +8,17 @@ namespace Mandelbrot
         public Form1() //Initialize the window and its components
         {
             InitializeComponent();
+            double initX = 0;
+            double initY = 0;
+            double initScale = 1;
+            int inititerations = 100;
+            RenderMandelbrot(initX, initY, initScale, inititerations);
+            textBox1.Text = initX.ToString();
+            textBox2.Text = initY.ToString();
+            textBox3.Text = initScale.ToString();
+            textBox4.Text = inititerations.ToString();
         }
+        
 
         //private double currentX;
         //private double currentY;
@@ -48,14 +58,17 @@ namespace Mandelbrot
             currentMaxIterations = max_iterations;
             RenderMandelbrot(userX, userY, scale, max_iterations);
         }
+        Color black = Color.FromArgb(0, 0, 0);
+        Color white = Color.FromArgb(255, 0, 0);
+        Color red = Color.FromArgb(255, 0, 0);
+        Color yellow = Color.FromArgb(255, 255, 0);
+        Color orange = Color.FromArgb(255, 150, 0);
 
         private int MandelNumber(double x, double y, int max_iterations) //Formula for calculating the amount of interations 
         {
             double a = 0;
             double b = 0;
             int iterations = 0;
-            //int tempa = 0;
-            //double afstand = 0;
 
             while (iterations < max_iterations && a * a + b * b < 4)
             {
@@ -83,7 +96,7 @@ namespace Mandelbrot
                     int iterations = MandelNumber(x, y, max_iterations);
                     if (iterations == max_iterations)
                     {
-                        bitmap.SetPixel(i, j, Color.Black);
+                        bitmap.SetPixel(i, j, black);
                     }
                     else if (iterations % 2 == 0)
                     {
@@ -91,9 +104,8 @@ namespace Mandelbrot
                     }
                     else
                     {
-                        bitmap.SetPixel(i, j, Color.Black);
+                        bitmap.SetPixel(i, j, black);
                     }
-
                 }
             }
 
@@ -101,39 +113,63 @@ namespace Mandelbrot
 
         }
 
-        private void pictureBox1_MouseClick(object sender, MouseEventArgs e)
+        private void pictureBox1_MouseClick(object sender, MouseEventArgs e) //zoom functie
         {
-            
-            double mouseX = e.X * currentScale;
-            double mouseY = e.Y * currentScale;
+
+            double mouseX = ((e.X - 552) * currentScale) / 250;
+            double mouseY = ((e.Y - 68) * currentScale) / 250;
             int NewMaxIterations = currentMaxIterations;
+            
 
             if (e.Button == MouseButtons.Left)
             {
+                mouseX = ((e.X - 552)  * currentScale) *4 / pictureBox1.Width;
+                mouseY = ((e.Y - 68) * currentScale) *4 / pictureBox1.Height -(2*currentScale);
                 currentScale = currentScale / 2;
-                RenderMandelbrot(mouseX, mouseY, currentScale, NewMaxIterations);
                 textBox1.Text = mouseX.ToString();
                 textBox2.Text = mouseY.ToString();
                 textBox3.Text = currentScale.ToString();
+                pictureBox1.Invalidate();
+                RenderMandelbrot((mouseX + 552), (mouseY + 68), currentScale, NewMaxIterations);
             }
+        }
 
 
-           
 
-                //  double newScale = Scale / 10; 
-                //  RenderMandelbrot(mouseX, mouseY, newScale, max_iterations);
+
+                
+                private void button2_Click(object sender, EventArgs e) // reset button
+        {
+            double resetxy = 0;
+            double resetscale = 1;
+            currentScale = resetscale;
+            int resetiterations = 100;
+            textBox1.Text = resetxy.ToString();
+            textBox2.Text = resetxy.ToString();
+            textBox3.Text = resetscale.ToString();
+            textBox4.Text = resetiterations.ToString();
+            RenderMandelbrot(resetxy, resetxy, resetscale, resetiterations);
+        }
+
+        private void rgb_Click(object sender, EventArgs e) // RGB button
+        {
+            //int iterations = MandelNumber(x, y, max_iterations);
+            //if (iterations == max_iterations)
+            //{
+            //    bitmap.SetPixel(i, j, Color.Black);
+            //}
+            //else if (iterations % 2 == 0)
+            //{
+            //    bitmap.SetPixel(i, j, Color.White);
+            //}
+            //else
+            //{
+            //    bitmap.SetPixel(i, j, Color.Black);
+            //}
 
 
         }
-    }
+  
+     }
 }
-//private void button2_Click(object sender, EventArgs e) // reset button
-//{
-//    int resetxy = 0;
-//    int resetscale = 1;
-//    int resetiterations = 100;
-//    textBox1.Text = resetxy.ToString();
-//    textBox2.Text = resetxy.ToString();
-//    textBox3.Text = resetscale.ToString();
-//    textBox4.Text = resetiterations.ToString();
-//}
+    

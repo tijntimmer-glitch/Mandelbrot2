@@ -39,6 +39,7 @@
             label4 = new Label();
             textBox4 = new TextBox();
             button2 = new Button();
+            button3 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -77,7 +78,21 @@
             button2.Size = new Size(111, 60);
             button2.TabIndex = 10;
             button2.Text = "Reset";
+            button2.Click += button2_Click;
+            //
+            // button 3
+            //
+            button3.Location = new Point(36, 360);
+            button3.Name = "kleur1";
+            button3.Size = new Size(180, 60);
+            button3.Text = "RGB";
+            button3.Click += rgb_Click;
+            //
+            
+
+
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // textBox1
             // 
@@ -154,6 +169,7 @@
             Controls.Add(button1);
             Controls.Add(label2);
             Controls.Add(label1);
+            Controls.Add(button3);
             Name = "Form1";
             Text = "Mandelbrot Set Generator";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -174,5 +190,6 @@
         private Label label4;
         private TextBox textBox4;
         private Button button2;
+        private Button button3;
     }
 }
