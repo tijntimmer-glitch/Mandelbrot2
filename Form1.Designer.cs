@@ -40,6 +40,12 @@
             textBox4 = new TextBox();
             button2 = new Button();
             button3 = new Button();
+            checkBox1 = new CheckBox();
+            label5 = new Label();
+            label6 = new Label();
+            button4 = new Button();
+            button5 = new Button();
+            button6 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -70,29 +76,6 @@
             button1.Text = "Click to generate the mandelbrot set";
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(331, 259);
-            button2.Name = "button2";
-            button2.Size = new Size(111, 60);
-            button2.TabIndex = 10;
-            button2.Text = "Reset";
-            button2.Click += button2_Click;
-            //
-            // button 3
-            //
-            button3.Location = new Point(36, 360);
-            button3.Name = "kleur1";
-            button3.Size = new Size(180, 60);
-            button3.Text = "RGB";
-            button3.Click += rgb_Click;
-            //
-            
-
-
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
             // 
             // textBox1
             // 
@@ -153,11 +136,89 @@
             textBox4.TabIndex = 9;
             textBox4.Text = "100";
             // 
+            // button2
+            // 
+            button2.Location = new Point(331, 259);
+            button2.Name = "button2";
+            button2.Size = new Size(111, 60);
+            button2.TabIndex = 10;
+            button2.Text = "Reset";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(366, 170);
+            button3.Name = "button3";
+            button3.Size = new Size(180, 60);
+            button3.TabIndex = 11;
+            button3.Text = "RGB";
+            button3.Click += rgb_Click;
+            // 
+            // checkBox1
+            // 
+            checkBox1.AutoSize = true;
+            checkBox1.Location = new Point(57, 434);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(71, 29);
+            checkBox1.TabIndex = 12;
+            checkBox1.Text = "RGB";
+            checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(83, 363);
+            label5.Name = "label5";
+            label5.Size = new Size(74, 25);
+            label5.TabIndex = 13;
+            label5.Text = "Kleuren:";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(331, 363);
+            label6.Name = "label6";
+            label6.Size = new Size(117, 25);
+            label6.TabIndex = 14;
+            label6.Text = "Voorbeelden:";
+            // 
+            // button4
+            // 
+            button4.Location = new Point(331, 429);
+            button4.Name = "button4";
+            button4.Size = new Size(129, 34);
+            button4.TabIndex = 15;
+            button4.Text = "Voorbeeld 1";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += voorbeeld1Click;
+            // 
+            // button5
+            // 
+            button5.Location = new Point(331, 486);
+            button5.Name = "button5";
+            button5.Size = new Size(129, 34);
+            button5.TabIndex = 16;
+            button5.Text = "Voorbeeld 2";
+            button5.Click += voorbeeld2Click;
+            // 
+            // button6
+            // 
+            button6.Location = new Point(0, 0);
+            button6.Name = "button6";
+            button6.Size = new Size(75, 23);
+            button6.TabIndex = 0;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1620, 1080);
+            Controls.Add(button5);
+            Controls.Add(button4);
+            Controls.Add(label6);
+            Controls.Add(label5);
+            Controls.Add(checkBox1);
             Controls.Add(button2);
             Controls.Add(textBox4);
             Controls.Add(label4);
@@ -177,6 +238,11 @@
             PerformLayout();
         }
 
+        private void Button4_Click(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
         #endregion
 
         private Label label1;
@@ -191,5 +257,11 @@
         private TextBox textBox4;
         private Button button2;
         private Button button3;
+        private CheckBox checkBox1;
+        private Label label5;
+        private Label label6;
+        private Button button4;
+        private Button button5;
+        private Button button6;
     }
 }
