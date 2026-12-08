@@ -18,10 +18,8 @@ namespace Mandelbrot
             textBox3.Text = Scale.ToString();
             textBox4.Text = max_iterations.ToString();
         }
-        
 
-        //private double currentX;
-        //private double currentY;
+
         private double currentScale;
         private int currentMaxIterations;
 
@@ -118,24 +116,24 @@ namespace Mandelbrot
             double w = pictureBox1.Width;
             double h = pictureBox1.Height;
 
-            
+
             double unitsPerPixel = 4 * Scale / w;
 
-            
+
             double clickX = userX + (e.X - w / 2) * unitsPerPixel;
             double clickY = userY + (e.Y - h / 2) * unitsPerPixel;
 
             if (e.Button == MouseButtons.Left)
             {
-                userX = clickX;      
+                userX = clickX;
                 userY = clickY;
-                Scale /= 2;      
+                Scale /= 2;
             }
             else if (e.Button == MouseButtons.Right)
             {
                 userX = clickX;
                 userY = clickY;
-                Scale *= 2;      
+                Scale *= 2;
             }
 
             textBox1.Text = userX.ToString();
@@ -143,7 +141,7 @@ namespace Mandelbrot
             textBox3.Text = Scale.ToString();
 
             RenderMandelbrot(userX, userY, Scale, max_iterations);
-            pictureBox1.Invalidate(); 
+            pictureBox1.Invalidate();
         }
 
 
@@ -152,43 +150,73 @@ namespace Mandelbrot
 
         private void button2_Click(object sender, EventArgs e) // reset button
         {
-            double resetxy = 0;
+            double resetX = 0;
+            double resetY = 0;
             double resetscale = 1;
-            currentScale = resetscale;
+            userX = resetX;
+            userY = resetY;
+            Scale = resetscale;
             int resetiterations = 100;
-            textBox1.Text = resetxy.ToString();
-            textBox2.Text = resetxy.ToString();
-            textBox3.Text = resetscale.ToString();
-            textBox4.Text = resetiterations.ToString();
-            RenderMandelbrot(resetxy, resetxy, resetscale, resetiterations);
+            max_iterations = resetiterations;
+            textBox1.Text = userX.ToString();
+            textBox2.Text = userY.ToString();
+            textBox3.Text = Scale.ToString();
+            textBox4.Text = max_iterations.ToString();
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
         }
 
         private void voorbeeld1Click(object sender, EventArgs e)
         {
             double Voorbeeld1_X = -0.108625;
+            userX = Voorbeeld1_X;
             double Voorbeeld1_y = 0.9014428;
+            userY = Voorbeeld1_y;
             double Voorbeeld1_scale = 3.8147E-6;
+            Scale = Voorbeeld1_scale;
             int Voorbeeld1_iterations = 400;
-            textBox1.Text = Voorbeeld1_X.ToString();
-            textBox2.Text = Voorbeeld1_y.ToString();
-            textBox3.Text = Voorbeeld1_scale.ToString();
-            textBox4.Text = Voorbeeld1_iterations.ToString();
+            max_iterations = Voorbeeld1_iterations;
+            textBox1.Text = userX.ToString();
+            textBox2.Text = userY.ToString();
+            textBox3.Text = Scale.ToString();
+            textBox4.Text = max_iterations.ToString();
 
-            RenderMandelbrot(Voorbeeld1_X, Voorbeeld1_y, Voorbeeld1_scale, Voorbeeld1_iterations);
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
         }
 
         private void voorbeeld2Click(object sender, EventArgs e)
         {
-            double Voorbeeld2_X = -0.10174218;
+            double Voorbeeld2_x = -0.10174218;
+            userX = Voorbeeld2_x;
             double Voorbeeld2_y = 0.9503203125;
+            userY = Voorbeeld2_y;
             double Voorbeeld2_scale = 0.0009765625;
+            Scale = Voorbeeld2_scale;
             int Voorbeeld2_iterations = 100;
-            textBox1.Text = Voorbeeld2_X.ToString();
-            textBox2.Text = Voorbeeld2_y.ToString();
-            textBox3.Text = Voorbeeld2_scale.ToString();
-            textBox4.Text = Voorbeeld2_iterations.ToString();
+            max_iterations = Voorbeeld2_iterations;
+            textBox1.Text = userX.ToString();
+            textBox2.Text = userY.ToString();
+            textBox3.Text = Scale.ToString();
+            textBox4.Text = max_iterations.ToString();
 
-            RenderMandelbrot(Voorbeeld2_X, Voorbeeld2_y, Voorbeeld2_scale, Voorbeeld2_iterations);
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
+        }
+
+        private void voorbeeld3Click(object sender, EventArgs e)
+        {
+            double Voorbeeld3_x = 0.41264184570312523;
+            userX = Voorbeeld3_x;
+            double Voorbeeld3_y = -0.35538818359375;
+            userY = Voorbeeld3_y;
+            double Voorbeeld3_scale = 7.62939453125E-06;
+            Scale = Voorbeeld3_scale;
+            int Voorbeeld3_iterations = 110;
+            max_iterations = Voorbeeld3_iterations;
+            textBox1.Text = userX.ToString();
+            textBox2.Text = userY.ToString();
+            textBox3.Text = Scale.ToString();
+            textBox4.Text = max_iterations.ToString();
+
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
         }
 
         private void rgb_Click(object sender, EventArgs e) // RGB button
@@ -199,17 +227,6 @@ namespace Mandelbrot
             //    bitmap.SetPixel(i, j, Color.Black);
             //}
             //else if (iterations % 2 == 0)
-            //{
-            //    bitmap.SetPixel(i, j, Color.White);
-            //}
-            //else
-            //{
-            //    bitmap.SetPixel(i, j, Color.Black);
-            //}
-
-
         }
-  
-     }
+    }
 }
-    
