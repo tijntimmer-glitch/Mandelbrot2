@@ -1,5 +1,6 @@
 using Microsoft.VisualBasic.Devices;
 using System.Diagnostics.Eventing.Reader;
+using System.Runtime.CompilerServices;
 
 namespace Mandelbrot
 {
@@ -9,6 +10,12 @@ namespace Mandelbrot
         double userY = 0;
         double Scale = 1;
         int max_iterations = 100;
+
+        Color kleur1 = Color.Black;
+
+        Color kleur2 = Color.White;
+        Color kleur3 = Color.Black;
+        Color kleur4 = Color.Black;
         public Form1() //Initialize the window and its components
         {
             InitializeComponent();
@@ -23,7 +30,7 @@ namespace Mandelbrot
         private double currentScale;
         private int currentMaxIterations;
 
-        private void button1_Click(object sender, EventArgs e) //Button to generate the mandelbrot set
+        private void generate_Click(object sender, EventArgs e) //Button to generate the mandelbrot set
         {
             if (!double.TryParse(textBox1.Text, out double userX)) // Validate user input for x value
             {
@@ -56,11 +63,7 @@ namespace Mandelbrot
             currentMaxIterations = max_iterations;
             RenderMandelbrot(userX, userY, scale, max_iterations);
         }
-        Color black = Color.FromArgb(0, 0, 0);
-        Color white = Color.FromArgb(255, 0, 0);
-        Color red = Color.FromArgb(255, 0, 0);
-        Color yellow = Color.FromArgb(255, 255, 0);
-        Color orange = Color.FromArgb(255, 150, 0);
+        
 
         private int MandelNumber(double x, double y, int max_iterations) //Formula for calculating the amount of interations 
         {
@@ -94,15 +97,19 @@ namespace Mandelbrot
                     int iterations = MandelNumber(x, y, max_iterations);
                     if (iterations == max_iterations)
                     {
-                        bitmap.SetPixel(i, j, black);
+                        bitmap.SetPixel(i, j, kleur1);
                     }
                     else if (iterations % 2 == 0)
                     {
-                        bitmap.SetPixel(i, j, Color.White);
+                        bitmap.SetPixel(i, j, kleur2);
+                    }
+                    else if (iterations % 3 == 0)
+                    {
+                        bitmap.SetPixel(i, j, kleur3);
                     }
                     else
                     {
-                        bitmap.SetPixel(i, j, black);
+                        bitmap.SetPixel(i, j, kleur4);
                     }
                 }
             }
@@ -111,7 +118,7 @@ namespace Mandelbrot
 
         }
 
-        private void pictureBox1_MouseClick(object sender, MouseEventArgs e) //zoom functie
+        private void pictureBox1_MouseClick(object sender, MouseEventArgs e) //zoom function
         {
             double w = pictureBox1.Width;
             double h = pictureBox1.Height;
@@ -148,7 +155,7 @@ namespace Mandelbrot
 
 
 
-        private void button2_Click(object sender, EventArgs e) // reset button
+        private void reset_Click(object sender, EventArgs e) // reset button
         {
             double resetX = 0;
             double resetY = 0;
@@ -165,7 +172,7 @@ namespace Mandelbrot
             RenderMandelbrot(userX, userY, Scale, max_iterations);
         }
 
-        private void voorbeeld1Click(object sender, EventArgs e)
+        private void voorbeeld1Click(object sender, EventArgs e) // Voorbeeld 1 button
         {
             double Voorbeeld1_X = -0.108625;
             userX = Voorbeeld1_X;
@@ -183,7 +190,7 @@ namespace Mandelbrot
             RenderMandelbrot(userX, userY, Scale, max_iterations);
         }
 
-        private void voorbeeld2Click(object sender, EventArgs e)
+        private void voorbeeld2Click(object sender, EventArgs e) // Voorbeeld 2 button
         {
             double Voorbeeld2_x = -0.10174218;
             userX = Voorbeeld2_x;
@@ -201,7 +208,7 @@ namespace Mandelbrot
             RenderMandelbrot(userX, userY, Scale, max_iterations);
         }
 
-        private void voorbeeld3Click(object sender, EventArgs e)
+        private void voorbeeld3Click(object sender, EventArgs e) //voorbeeld 3 knop
         {
             double Voorbeeld3_x = 0.41264184570312523;
             userX = Voorbeeld3_x;
@@ -219,14 +226,59 @@ namespace Mandelbrot
             RenderMandelbrot(userX, userY, Scale, max_iterations);
         }
 
-        private void rgb_Click(object sender, EventArgs e) // RGB button
+        private void abyss_Click(object sender, EventArgs e) // abyss color button
         {
-            //int iterations = MandelNumber(x, y, max_iterations);
-            //if (iterations == max_iterations)
-            //{
-            //    bitmap.SetPixel(i, j, Color.Black);
-            //}
-            //else if (iterations % 2 == 0)
+            Color abyss_kleur1 = Color.FromArgb(46, 8, 150);
+            kleur1 = abyss_kleur1;
+            Color abyss_kleur2 = Color.FromArgb(120, 0, 201);
+            kleur2 = abyss_kleur2;
+            Color abyss_kleur3 = Color.FromArgb(164, 12, 188);
+            kleur3 = abyss_kleur3;
+            Color abyss_kleur4 = Color.FromArgb(168, 115, 210);
+            kleur4 = abyss_kleur4;
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
+
         }
+        private void sunlight_Click(object sender, EventArgs e) //sunlight color button
+        {
+            Color sunlight_kleur1 = Color.FromArgb(236, 163, 65);
+            kleur1 = sunlight_kleur1;
+            Color sunlight_kleur2 = Color.FromArgb(230, 199, 36);
+            kleur2 = sunlight_kleur2;
+            Color sunlight_kleur3 = Color.FromArgb(252, 235, 146);
+            kleur3 = sunlight_kleur3;
+            Color sunlight_kleur4 = Color.FromArgb(255, 210, 29);
+            kleur4 = sunlight_kleur4;
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
+        }
+        private void blackwhite_Click(object sender, EventArgs e) //Black and white color button
+        {
+            Color blackwhite_kleur1 = Color.Black;
+            kleur1 = blackwhite_kleur1;
+            Color blackwhite_kleur2 = Color.White;
+            kleur2 = blackwhite_kleur2;
+            Color blackwhite_kleur3 = Color.Black;
+            kleur3 = blackwhite_kleur3;
+            Color blackwhite_kleur4 = Color.Black;
+            kleur4 = blackwhite_kleur4;
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
+        }
+        private void lightgrey_Click(object sender, EventArgs e) //lightgrey color button
+        {
+            Color lightgrey_kleur1 = Color.FromArgb(112, 112, 112);
+            kleur1 = lightgrey_kleur1;
+            Color lightgrey_kleur2 = Color.FromArgb(237,237,237);
+            kleur2 = lightgrey_kleur2;
+            Color lightgrey_kleur3 = Color.FromArgb(162, 162, 162);
+            kleur3 = lightgrey_kleur3;
+            Color lightgrey_kleur4 = Color.FromArgb(191, 191, 191);
+            kleur4 = lightgrey_kleur4;
+            RenderMandelbrot(userX, userY, Scale, max_iterations);
+        }
+
+        //private void blendcolor(object sender, EventArgs e)
+        //{
+        //    double blendcolour1
+        //}
     }
 }
